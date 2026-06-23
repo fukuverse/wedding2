@@ -3,143 +3,283 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вариант 2 — Ночной Изумруд</title>
+    <title>Свадебное Приглашение — Влад и Диана (Gold Edition)</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap');
-
-        :root {
-            --text-main: #e2e8f0;
-            --text-muted: #94a3b8;
-            --silver: #cbd5e1;
-        }
-
+        /* ==========================================
+           1. ОБЩИЕ СТИЛИ И АНИМАЦИЯ
+           ========================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
         body {
-            margin: 0; padding: 0;
-            font-family: 'Montserrat', sans-serif;
-            color: var(--text-main);
-            display: flex; justify-content: center; align-items: center;
-            width: 100vw; height: 100vh; overflow: hidden; position: relative;
-            background-color: #041e17;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            background: #111111; /* Темный люкс фон */
+            color: #ffffff;
         }
 
-        /* Анимация Авроры / Изумрудного свечения */
-        .bg-aurora {
-            position: absolute; top: -20%; left: -20%; width: 140%; height: 140%;
-            background: radial-gradient(circle at 20% 30%, rgba(203, 213, 225, 0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 70%, rgba(45, 212, 191, 0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 50% 50%, rgba(4, 47, 31, 0.4) 0%, transparent 60%);
-            filter: blur(40px);
-            animation: auroraMove 14s infinite ease-in-out alternate;
-            z-index: 1;
+        .wrapper {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 10;
         }
 
-        @keyframes auroraMove {
-            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
-            50% { transform: translate(-3%, 4%) rotate(4deg) scale(1.05); }
-            100% { transform: translate(4%, -2%) rotate(-3deg) scale(1); }
+        /* Контейнер для падающих золотых звезд */
+        .falling-container { 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100vw; 
+            height: 100vh; 
+            pointer-events: none; 
+            z-index: 1; 
+        }
+        .particle { 
+            position: absolute; 
+            top: -20px; 
+            pointer-events: none; 
+            animation: fall linear infinite; 
         }
 
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(105vh) rotate(360deg) scale(1.3); opacity: 0; }
+        }
+
+        /* Переключатель экранов */
         .screen {
-            width: 100%; height: 100%;
-            padding: 20px; box-sizing: border-box;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            position: relative; z-index: 2; transition: all 0.5s ease;
-        }
-        .hidden { display: none !important; }
-        .fade-out { opacity: 0; transform: translateY(-15px); filter: blur(4px); }
-        .fade-in { animation: reveal 0.6s ease forwards; }
-
-        @keyframes reveal { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
-
-        .main-btn {
-            background: linear-gradient(135deg, #cbd5e1, #94a3b8); border: none; color: #041e17;
-            padding: 14px 45px; font-size: 0.85rem; font-weight: 600; border-radius: 4px;
-            cursor: pointer; box-shadow: 0 4px 15px rgba(255,255,255,0.1); transition: 0.3s; letter-spacing: 2px; text-transform: uppercase;
-        }
-
-        .card-container {
-            background: rgba(4, 30, 23, 0.82); padding: 30px 20px; border-radius: 6px;
-            text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-            border: 1px solid rgba(203, 213, 225, 0.25); backdrop-filter: blur(20px);
-            width: 90%; max-width: 400px; box-sizing: border-box;
+            display: none;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.6s ease forwards;
         }
         
-        .names { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 400; margin: 10px 0; color: #fff; }
-        .countdown { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
-        .time-block { background: rgba(255,255,255,0.03); flex: 1; max-width: 65px; padding: 8px 0; border: 1px solid rgba(255,255,255,0.1); }
-        .time-block span { font-size: 1.3rem; color: var(--silver); display: block; font-family: 'Cormorant Garamond', serif; }
-        .time-block label { font-size: 0.55rem; color: var(--text-muted); }
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-        .info-box { background: rgba(0,0,0,0.2); padding: 12px; border: 1px solid rgba(255,255,255,0.05); }
-        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; width: 100%; }
-        h3 { font-size: 0.6rem; color: var(--text-muted); letter-spacing: 2px; margin: 0 0 4px 0; text-transform: uppercase; }
-        p { margin: 0; font-size: 0.9rem; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================
+           ЭКРАН 1: ЗОЛОТОЙ КОНВЕРТ
+           ========================================== */
+        .envelope-box {
+            width: 100%;
+            max-width: 360px;
+            background: #1a1a1a;
+            border: 1px solid #d4af37; /* Золотая рамка */
+            border-radius: 12px;
+            padding: 50px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .envelope-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                linear-gradient(115deg, transparent 50%, rgba(212,175,55,0.03) 50%, transparent 52%),
+                linear-gradient(245deg, transparent 50%, rgba(212,175,55,0.03) 50%, transparent 52%);
+            pointer-events: none;
+        }
+
+        .stamp {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #222222;
+            color: #d4af37;
+            border: 1px dashed #d4af37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 1.3rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .envelope-label { font-size: 1.1rem; font-style: italic; margin-bottom: 10px; color: #e0e0e0; opacity: 0.8; }
+        .guest-name { font-size: 2.2rem; font-weight: normal; margin-bottom: 35px; color: #ffffff; }
+        
+        /* Золотая кнопка */
+        .btn-open {
+            background: #d4af37;
+            color: #111111;
+            border: none;
+            padding: 16px 36px;
+            font-size: 1.05rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+        .btn-open:hover { transform: scale(1.03); box-shadow: 0 7px 20px rgba(212, 175, 55, 0.5); }
+
+        /* ==========================================
+           ЭКРАН 2: ОСНОВНАЯ КАРТОЧКА
+           ========================================== */
+        .card {
+            width: 100%;
+            padding: 40px 20px;
+            background: #1a1a1a;
+            border: 1px solid #d4af37;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .title-top { font-size: 0.85rem; letter-spacing: 4px; color: #d4af37; font-weight: bold; }
+        .main-names { font-size: 3rem; font-weight: bold; line-height: 1.1; color: #d4af37; }
+        .invite-text { font-size: 0.95rem; line-height: 1.7; color: #e0e0e0; }
+        
+        /* Таймер */
+        .timer-title { font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 5px; color: #d4af37; opacity: 0.9; }
+        .countdown { display: flex; justify-content: center; gap: 12px; margin: 10px 0; }
+        .time-item { display: flex; flex-direction: column; font-size: 1.6rem; font-weight: bold; min-width: 50px; color: #d4af37; }
+        .time-label { font-size: 0.65rem; font-weight: normal; color: #ffffff; opacity: 0.6; margin-top: 4px; }
+        .divider { font-size: 1.6rem; color: #d4af37; opacity: 0.7; }
+
+        /* Инфо-сетка */
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .info-box { padding: 15px 10px; border-radius: 14px; font-size: 0.9rem; background: #222222; border: 1px solid #333333; }
+        .info-box h4 { font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 5px; color: #d4af37; }
+        .full-box { grid-column: span 2; padding: 15px; border-radius: 14px; font-size: 0.9rem; background: #222222; border: 1px solid #333333; }
+        
+        .footer-text { font-size: 0.85rem; font-style: italic; color: #d4af37; }
     </style>
 </head>
 <body>
 
-    <div class="bg-aurora"></div>
+    <div class="falling-container" id="particles"></div>
 
-    <div id="envelope-screen" class="screen">
-        <div style="font-size: 2rem; margin-bottom: 15px; color: var(--silver);">✦</div>
-        <p style="letter-spacing: 4px; color: var(--text-muted); font-size: 0.75rem; font-weight: 500;">ПРИГЛАШЕНИЕ ДЛЯ</p>
-        <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 400; text-transform: uppercase; margin-bottom: 40px;">Дорогого Гостя</h1>
-        <button id="open-btn" class="main-btn">Открыть</button>
-    </div>
-
-    <div id="info-screen" class="screen hidden">
-        <div class="card-container">
-            <p style="font-size: 0.6rem; letter-spacing: 3px; color: var(--text-muted);">WEDDING INVITATION</p>
-            <h2 class="names">Влад & Диана</h2>
-            <p style="font-size: 0.9rem; color: #cbd5e1; font-weight: 300; margin-bottom: 15px;">Приглашаем вас разделить тепло этого особенного дня вместе с нами</p>
-            
-            <div class="countdown">
-                <div class="time-block"><span id="days">00</span><label>ДН</label></div>
-                <div class="time-block"><span id="hours">00</span><label>ЧС</label></div>
-                <div class="time-block"><span id="minutes">00</span><label>МН</label></div>
-                <div class="time-block"><span id="seconds">00</span><label>СК</label></div>
+    <div class="wrapper">
+        
+        <div id="screen-envelope" class="screen active">
+            <div class="envelope-box">
+                <div class="stamp">В&Д</div>
             </div>
-
-            <div class="details-grid">
-                <div class="info-box">
-                    <h3>ДАТА</h3>
-                    <p style="font-weight: 600;">20 Сентября</p>
-                    <p style="font-size: 0.75rem; color: var(--text-muted);">2027 года</p>
-                </div>
-                <div class="info-box">
-                    <h3>ВРЕМЯ</h3>
-                    <p>Никах — 14:00</p>
-                    <p style="margin-top: 2px;">Банкет — 18:00</p>
-                </div>
-            </div>
-
-            <section class="info-box">
-                <h3>МЕСТО</h3>
-                <p style="font-weight: 600;">Зал «Жемчужина»</p>
-                <p style="font-size: 0.8rem; color: var(--text-muted);">ул. Навои 12, Ташкент</p>
-            </section>
+            <div class="envelope-label">Приглашение для</div>
+            <h1 class="guest-name">Дорогого Гостя</h1>
+            <button class="btn-open" onclick="openEnvelope()">✦ Открыть приглашение ✦</button>
         </div>
+
+        <div id="screen-main" class="screen">
+            <div class="card">
+                <div class="title-top">СВАДЕБНОЕ ПРИГЛАШЕНИЕ</div>
+                
+                <div class="envelope-label">Дорогой Гость,</div>
+                <div class="main-names">Влад & Диана</div>
+                
+                <div class="invite-text">
+                    С огромной радостью и любовью приглашаем вас разделить с нами этот особенный день нашей жизни!
+                </div>
+
+                <div class="timer-container">
+                    <div class="timer-title">ДО СВАДЬБЫ ОСТАЛОСЬ:</div>
+                    <div class="countdown">
+                        <div class="time-item"><span id="days">000</span><span class="time-label">ДНЕЙ</span></div>
+                        <div class="divider">:</div>
+                        <div class="time-item"><span id="hours">00</span><span class="time-label">ЧАСОВ</span></div>
+                        <div class="divider">:</div>
+                        <div class="time-item"><span id="minutes">00</span><span class="time-label">МИНУТ</span></div>
+                        <div class="divider">:</div>
+                        <div class="time-item"><span id="seconds">00</span><span class="time-label">СЕКУНД</span></div>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h4>ДАТА</h4>
+                        <strong style="color: #ffffff;">20 сентября</strong><br>2027 года
+                    </div>
+                    <div class="info-box">
+                        <h4>ВРЕМЯ</h4>
+                        Никах — 14:00<br>Банкет — 18:00
+                    </div>
+                    <div class="full-box">
+                        <h4>МЕСТО ПРОВЕДЕНИЯ</h4>
+                        Свадебный зал «Жемчужина»<br>
+                        <span style="font-size: 0.8rem; opacity: 0.6;">ул. Навои 12, Ташкент</span>
+                    </div>
+                </div>
+
+                <div class="footer-text">Ваше присутствие — лучший подарок для нас! ✨</div>
+            </div>
+        </div>
+
     </div>
 
     <script>
-        document.getElementById("open-btn").addEventListener("click", () => {
-            document.getElementById("envelope-screen").classList.add("fade-out");
-            setTimeout(() => {
-                document.getElementById("envelope-screen").classList.add("hidden");
-                document.getElementById("info-screen").classList.remove("hidden");
-                document.getElementById("info-screen").classList.add("fade-in");
-            }, 500);
-        });
+        // Переключение экранов
+        function openEnvelope() {
+            document.getElementById('screen-envelope').classList.remove('active');
+            document.getElementById('screen-main').classList.add('active');
+        }
 
-        const target = new Date("September 20, 2027 14:00:00").getTime();
-        setInterval(() => {
-            const diff = target - new Date().getTime();
-            if (diff < 0) return;
-            document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-            document.getElementById("hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-            document.getElementById("minutes").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-            document.getElementById("seconds").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-        }, 1000);
+        // Таймер обратного отсчета
+        const weddingDate = new Date("Sep 20, 2027 14:00:00").getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+
+            if (diff <= 0) {
+                document.querySelector(".countdown").innerHTML = "<div style='color:#d4af37;'>Этот день настал! ❤️</div>";
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(d).padStart(2, '0');
+            document.getElementById("hours").innerText = String(h).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(m).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(s).padStart(2, '0');
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Золотые элементы для фона (звезды, искры, блеск)
+        const goldParticles = ['✨', '⭐', '💫', '🟡'];
+
+        function createParticle() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.innerText = goldParticles[Math.floor(Math.random() * goldParticles.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 14 + 12) + 'px';
+            p.style.animationDuration = (Math.random() * 3 + 4) + 's'; // Скорость падения
+            
+            container.appendChild(p);
+            setTimeout(() => { p.remove(); }, 7000);
+        }
+        setInterval(createParticle, 300); // Частота падения
     </script>
 </body>
 </html>
