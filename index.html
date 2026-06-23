@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вариант 2 — Ночной Изумруд</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap');
+
+        :root {
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --silver: #cbd5e1;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-main);
+            display: flex; justify-content: center; align-items: center;
+            width: 100vw; height: 100vh; overflow: hidden; position: relative;
+            background-color: #041e17;
+        }
+
+        .bg-aurora {
+            position: absolute; top: -10%; left: -10%; width: 120%; height: 120%;
+            background: radial-gradient(circle at 20% 30%, rgba(203, 213, 225, 0.18) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 70%, rgba(45, 212, 191, 0.12) 0%, transparent 50%);
+            filter: blur(40px);
+            animation: auroraMove 12s infinite linear alternate;
+            z-index: 1;
+        }
+
+        @keyframes auroraMove {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(8deg) scale(1.08); }
+        }
+
+        .screen {
+            width: 100%; height: 100%;
+            padding: 20px; box-sizing: border-box;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            position: relative; z-index: 2; transition: all 0.5s ease;
+        }
+        .hidden { display: none !important; }
+        .fade-out { opacity: 0; transform: translateY(-15px); filter: blur(4px); }
+        .fade-in { animation: reveal 0.6s ease forwards; }
+
+        @keyframes reveal { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+
+        .main-btn {
+            background: linear-gradient(135deg, #cbd5e1, #94a3b8); border: none; color: #041e17;
+            padding: 14px 45px; font-size: 0.85rem; font-weight: 600; border-radius: 4px;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(255,255,255,0.1); transition: 0.3s; letter-spacing: 2px; text-transform: uppercase;
+        }
+
+        .card-container {
+            background: rgba(4, 30, 23, 0.82); padding: 30px 20px; border-radius: 6px;
+            text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid rgba(203, 213, 225, 0.25); backdrop-filter: blur(20px);
+            width: 90%; max-width: 400px; box-sizing: border-box;
+        }
+        
+        .names { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 400; margin: 10px 0; color: #fff; }
+        .countdown { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+        .time-block { background: rgba(255,255,255,0.03); flex: 1; max-width: 65px; padding: 8px 0; border: 1px solid rgba(255,255,255,0.1); }
+        .time-block span { font-size: 1.3rem; color: var(--silver); display: block; font-family: 'Cormorant Garamond', serif; }
+        .time-block label { font-size: 0.55rem; color: var(--text-muted); }
+
+        .info-box { background: rgba(0,0,0,0.2); padding: 12px; border: 1px solid rgba(255,255,255,0.05); }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; width: 100%; }
+        h3 { font-size: 0.6rem; color: var(--text-muted); letter-spacing: 2px; margin: 0 0 4px 0; text-transform: uppercase; }
+        p { margin: 0; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-aurora"></div>
+
+    <div id="envelope-screen" class="screen">
+        <div style="font-size: 2rem; margin-bottom: 15px; color: var(--silver);">✦</div>
+        <p style="letter-spacing: 4px; color: var(--text-muted); font-size: 0.75rem; font-weight: 500;">ПРИГЛАШЕНИЕ ДЛЯ</p>
+        <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 400; text-transform: uppercase; margin-bottom: 40px;">Дорогого Гостя</h1>
+        <button id="open-btn" class="main-btn">Открыть</button>
+    </div>
+
+    <div id="info-screen" class="screen hidden">
+        <div class="card-container">
+            <p style="font-size: 0.6rem; letter-spacing: 3px; color: var(--text-muted);">WEDDING INVITATION</p>
+            <h2 class="names">Влад & Диана</h2>
+            <p style="font-size: 0.9rem; color: #cbd5e1; font-weight: 300; margin-bottom: 15px;">Приглашаем вас разделить тепло этого особенного дня вместе с нами</p>
+            
+            <div class="countdown">
+                <div class="time-block"><span id="days">00</span><label>ДН</label></div>
+                <div class="time-block"><span id="hours">00</span><label>ЧС</label></div>
+                <div class="time-block"><span id="minutes">00</span><label>МН</label></div>
+                <div class="time-block"><span id="seconds">00</span><label>СК</label></div>
+            </div>
+
+            <div class="details-grid">
+                <div class="info-box">
+                    <h3>ДАТА</h3>
+                    <p style="font-weight: 600;">20 Сентября</p>
+                    <p style="font-size: 0.75rem; color: var(--text-muted);">2027 года</p>
+                </div>
+                <div class="info-box">
+                    <h3>ВРЕМЯ</h3>
+                    <p>Никах — 14:00</p>
+                    <p style="margin-top: 2px;">Банкет — 18:00</p>
+                </div>
+            </div>
+
+            <section class="info-box">
+                <h3>МЕСТО</h3>
+                <p style="font-weight: 600;">Зал «Жемчужина»</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">ул. Навои 12, Ташкент</p>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("open-btn").addEventListener("click", () => {
+            document.getElementById("envelope-screen").classList.add("fade-out");
+            setTimeout(() => {
+                document.getElementById("envelope-screen").classList.add("hidden");
+                document.getElementById("info-screen").classList.remove("hidden");
+                document.getElementById("info-screen").classList.add("fade-in");
+            }, 500);
+        });
+
+        const target = new Date("September 20, 2027 14:00:00").getTime();
+        setInterval(() => {
+            const diff = target - new Date().getTime();
+            if (diff < 0) return;
+            document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById("hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+            document.getElementById("minutes").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+            document.getElementById("seconds").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        }, 1000);
+    </script>
+</body>
+</html>
